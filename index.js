@@ -56,8 +56,8 @@ function playRound(humanChoice, computerChoice){
     console.log(`humanScore: ${humanScore}\n computerScore: ${computerScore}`);
 }
 
-function playGame(){
-    for (let i = 1; i < 4; i++){
+function playGame(rounds){
+    for (let i = 1; i < rounds; i++){
         console.log(`Round ${i}`)
         playRound(getHumanChoice(), getComputerChoice());
     }
@@ -74,8 +74,9 @@ function whoIsWinner(arrayScore){
     } else if (computerScore > humanScore){
         console.log(`Winner is COMPUTER!!!`);
     } else{
-        console.log("A DRAW!")
+        console.log("A DRAW! One more round!")
+        whoIsWinner(playGame(2));
     }
 }
 
-whoIsWinner(playGame());
+whoIsWinner(playGame(6));
